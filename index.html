@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#284c35" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Brown Bear" />
+    <title>Little Brown Bear Forest Adventure</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./game.css" />
+  </head>
+  <body>
+    <main id="game" class="game" role="application" aria-label="Little Brown Bear Forest Adventure">
+      <div class="forest" aria-hidden="true"></div>
+      <div class="sun-glow" aria-hidden="true"></div>
+
+      <header class="top-bar">
+        <div class="brand">
+          <span class="brand-leaf" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Forest Adventure</p>
+            <h1>Little Brown Bear</h1>
+          </div>
+        </div>
+
+        <div class="status-cluster">
+          <div class="firefly-score" aria-label="Fireflies found">
+            <span class="score-light" aria-hidden="true"></span>
+            <span id="score">0</span><span class="score-total"> / 3</span>
+          </div>
+          <button id="installButton" class="install-button" type="button" hidden>Install</button>
+          <span id="offlineBadge" class="offline-badge">Works offline</span>
+        </div>
+      </header>
+
+      <section id="world" class="world" aria-label="Watercolor forest clearing">
+        <div class="firefly firefly-one" data-firefly="0" data-x="31" aria-hidden="true"></div>
+        <div class="firefly firefly-two" data-firefly="1" data-x="58" aria-hidden="true"></div>
+        <div class="firefly firefly-three" data-firefly="2" data-x="84" aria-hidden="true"></div>
+
+        <div id="bear" class="bear facing-right" aria-label="Little brown bear">
+          <div class="bear-shadow" aria-hidden="true"></div>
+          <img src="./assets/bear-sprite.png" alt="" draggable="false" />
+        </div>
+
+        <div id="welcomeHint" class="welcome-hint" aria-live="polite">
+          <span>Find all three fireflies</span>
+          <small>Hold a direction to explore</small>
+        </div>
+
+        <div id="winMessage" class="win-message" role="status" hidden>
+          <span class="win-spark" aria-hidden="true"></span>
+          <strong>You found them all!</strong>
+          <button id="playAgain" type="button">Play again</button>
+        </div>
+
+        <p id="positionStatus" class="visually-hidden" aria-live="polite"></p>
+      </section>
+
+      <nav class="controls" aria-label="Bear movement controls">
+        <button id="leftButton" class="move-button" type="button" aria-label="Move bear left">
+          <span class="arrow arrow-left" aria-hidden="true"></span>
+          <span>Left</span>
+        </button>
+        <p class="keyboard-help"><kbd>A</kbd><kbd>D</kbd> or arrow keys</p>
+        <button id="rightButton" class="move-button" type="button" aria-label="Move bear right">
+          <span>Right</span>
+          <span class="arrow arrow-right" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </main>
+
+    <script src="./game.js" defer></script>
+  </body>
+</html>
