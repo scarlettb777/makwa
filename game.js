@@ -3,6 +3,7 @@
 
   var world = document.getElementById("world");
   var bear = document.getElementById("bear");
+  var bearSprite = document.getElementById("bearSprite");
   var leftButton = document.getElementById("leftButton");
   var rightButton = document.getElementById("rightButton");
   var welcomeHint = document.getElementById("welcomeHint");
@@ -22,12 +23,39 @@
   var score = 0;
   var lastRegion = "";
   var deferredInstallPrompt = null;
+  var walkFrames = [
+    "./assets/bear-walk-1.png",
+    "./assets/bear-walk-2.png",
+    "./assets/bear-walk-3.png",
+    "./assets/bear-walk-4.png"
+  ];
+  var walkFrameIndex = 1;
+  var walkElapsed = 0;
+  var tapStepTimer = 0;
   var requestFrame = window.requestAnimationFrame || function (callback) {
     return window.setTimeout(function () { callback(Date.now()); }, 16);
   };
 
   function maxX() {
     return Math.max(0, world.clientWidth - bear.offsetWidth);
+  }
+
+  function showWalkFrame(index) {
+    walkFrameIndex = index;
+    bearSprite.src = walkFrames[walkFrameIndex];
+  }
+
+  function showTapStep() {
+    window.clearTimeout(tapStepTimer);
+    showWalkFrame((walkFrameIndex + 1) % walkFrames.length);
+    bear.classList.add("walking");
+    tapStepTimer = window.setTimeout(function () {
+      tapStepTimer = 0;
+      if (!keys.left && !keys.right) {
+        bear.classList.remove("walking");
+        showWalkFrame(1);
+      }
+    }, 135);
   }
 
   function clampPosition() {
@@ -94,6 +122,7 @@
       x += direction === "left" ? -step : step;
       x = Math.max(0, Math.min(maxX(), x));
       bear.style.transform = "translate3d(" + x + "px, 0, 0)";
+      showTapStep();
       announcePosition();
       collectNearbyFireflies();
     });
@@ -164,10 +193,19 @@
       x = Math.max(0, Math.min(maxX(), x));
       bear.style.transform = "translate3d(" + x + "px, 0, 0)";
       bear.classList.add("walking");
+      walkElapsed += delta;
+      if (walkElapsed >= 0.12) {
+        walkElapsed -= 0.12;
+        showWalkFrame((walkFrameIndex + 1) % walkFrames.length);
+      }
       announcePosition();
       collectNearbyFireflies();
     } else {
       bear.classList.remove("walking");
+      walkElapsed = 0;
+      if (!tapStepTimer && walkFrameIndex !== 1) {
+        showWalkFrame(1);
+      }
     }
 
     lastTime = time;

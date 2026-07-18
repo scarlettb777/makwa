@@ -207,7 +207,7 @@ button {
   pointer-events: none;
   transform-origin: center bottom;
   filter: drop-shadow(0 9px 8px rgba(45, 34, 20, 0.2));
-  will-change: transform;
+  will-change: contents, transform;
 }
 
 .bear-shadow {
@@ -227,22 +227,13 @@ button {
   transform: scaleX(-1);
 }
 
-.bear.walking img {
-  animation: bear-step-right 0.34s ease-in-out infinite alternate;
+.bear.walking .bear-shadow {
+  animation: walking-shadow 0.48s linear infinite;
 }
 
-.bear.walking.facing-left img {
-  animation-name: bear-step-left;
-}
-
-@keyframes bear-step-right {
-  from { transform: translateY(0) rotate(-0.6deg); }
-  to { transform: translateY(-2.2%) rotate(0.8deg); }
-}
-
-@keyframes bear-step-left {
-  from { transform: translateY(0) rotate(0.6deg) scaleX(-1); }
-  to { transform: translateY(-2.2%) rotate(-0.8deg) scaleX(-1); }
+@keyframes walking-shadow {
+  0%, 100% { transform: scaleX(0.9); opacity: 0.76; }
+  50% { transform: scaleX(1); opacity: 1; }
 }
 
 .firefly {
@@ -481,7 +472,7 @@ kbd {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bear.walking img,
+  .bear.walking .bear-shadow,
   .firefly {
     animation: none;
   }

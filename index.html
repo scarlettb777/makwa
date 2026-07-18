@@ -14,6 +14,10 @@
     <title>Little Brown Bear Forest Adventure</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="./assets/bear-walk-1.png" />
+    <link rel="preload" as="image" href="./assets/bear-walk-2.png" />
+    <link rel="preload" as="image" href="./assets/bear-walk-3.png" />
+    <link rel="preload" as="image" href="./assets/bear-walk-4.png" />
     <link rel="stylesheet" href="./game.css" />
   </head>
   <body>
@@ -47,7 +51,7 @@
 
         <div id="bear" class="bear facing-right" aria-label="Little brown bear">
           <div class="bear-shadow" aria-hidden="true"></div>
-          <img src="./assets/bear-sprite.png" alt="" draggable="false" />
+          <img id="bearSprite" src="./assets/bear-walk-2.png" alt="" draggable="false" />
         </div>
 
         <div id="welcomeHint" class="welcome-hint" aria-live="polite">

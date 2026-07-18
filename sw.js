@@ -1,4 +1,4 @@
-var CACHE_NAME = "little-brown-bear-v2";
+var CACHE_NAME = "little-brown-bear-v3-real-walk";
 var APP_ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,10 @@ var APP_ASSETS = [
   "./game.js",
   "./manifest.webmanifest",
   "./assets/forest-background.png",
-  "./assets/bear-sprite.png",
+  "./assets/bear-walk-1.png",
+  "./assets/bear-walk-2.png",
+  "./assets/bear-walk-3.png",
+  "./assets/bear-walk-4.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png"

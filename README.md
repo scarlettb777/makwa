@@ -1,6 +1,6 @@
 # Little Brown Bear Forest Adventure
 
-A lightweight offline PWA built with plain HTML, CSS, and JavaScript. Hold the on-screen direction buttons, use the arrow keys, or press A/D to help the bear find all three fireflies.
+A lightweight offline PWA built with plain HTML, CSS, and JavaScript. Hold the on-screen direction buttons, use the arrow keys, or press A/D to help the bear find all three fireflies. The bear uses a true four-frame quadruped walk cycle with alternating front and hind leg poses.
 
 ## Run it
 
@@ -22,7 +22,7 @@ Open the hosted game in Safari, tap **Share**, choose **Add to Home Screen**, an
 
 - `index.html` — game screen and accessible controls
 - `game.css` — responsive watercolor presentation and animations
-- `game.js` — movement, keyboard/touch input, scoring, and install handling
+- `game.js` — movement, frame-by-frame walking, keyboard/touch input, scoring, and install handling
 - `sw.js` — offline cache
 - `manifest.webmanifest` — PWA metadata and icons
-- `assets/` — watercolor forest and transparent bear sprite
+- `assets/` — watercolor forest and four transparent walk-cycle frames
