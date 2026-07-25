@@ -1,86 +1,252 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#284c35" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Brown Bear" />
-    <title>Little Brown Bear Forest Adventure</title>
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="./assets/bear-walk-1.png" />
-    <link rel="preload" as="image" href="./assets/bear-walk-2.png" />
-    <link rel="preload" as="image" href="./assets/bear-walk-3.png" />
-    <link rel="preload" as="image" href="./assets/bear-walk-4.png" />
-    <link rel="stylesheet" href="./game.css" />
-  </head>
-  <body>
-    <main id="game" class="game" role="application" aria-label="Little Brown Bear Forest Adventure">
-      <div class="forest" aria-hidden="true"></div>
-      <div class="sun-glow" aria-hidden="true"></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no, viewport-fit=cover">
+  <meta name="description" content="A Cree-first, offline-friendly reading adventure with five open worlds and 300 illustrated objects.">
+  <meta name="theme-color" content="#3b4309">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-touch-fullscreen" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Little Bear">
+  <title>Little Bear: Words of Home — 300-Object Edition</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/act-1-home-v3.png">
+  <link rel="preload" as="image" href="assets/act-2-land-v3.png">
+  <link rel="preload" as="image" href="assets/act-3-time-v3.png">
+  <link rel="preload" as="image" href="assets/act-4-community-v3.png">
+  <link rel="preload" as="image" href="assets/act-5-meaning-v3.png">
+  <link rel="preload" as="image" href="assets/bear-sprites-v2.png">
+  <link rel="preload" as="image" href="assets/object-sprites-300.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/balsamiq-sans-latin-400-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/balsamiq-sans-latin-700-normal.woff2" crossorigin>
+  <script src="js/ios12-compat.js?v=13"></script>
+  <link rel="stylesheet" href="css/game.css?v=13">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="game-shell" aria-label="Little Bear: Words of Home 300-object campaign">
+      <div class="game-frame" id="game-frame" aria-busy="true">
+        <section class="boot-screen" id="boot-screen" aria-labelledby="boot-title" aria-describedby="boot-status">
+          <div class="boot-horizon" aria-hidden="true"></div>
+          <div class="boot-stage">
+            <h1 class="boot-wordmark" id="boot-title" aria-label="TATAWAW TEACHINGS">
+              <span class="boot-tatawaw" aria-hidden="true">
+                <span class="boot-letter" style="--letter-index: 0; --letter-color: var(--forest-green)">T</span>
+                <span class="boot-letter" style="--letter-index: 1; --letter-color: var(--walnut)">A</span>
+                <span class="boot-letter" style="--letter-index: 2; --letter-color: var(--bottle-green)">T</span>
+                <span class="boot-letter" style="--letter-index: 3; --letter-color: var(--burgundy)">A</span>
+                <span class="boot-letter" style="--letter-index: 4; --letter-color: var(--gunmetal-blue)">W</span>
+                <span class="boot-letter" style="--letter-index: 5; --letter-color: var(--dark-olive)">A</span>
+                <span class="boot-letter" style="--letter-index: 6; --letter-color: var(--medium-brown)">W</span>
+              </span>
+              <span class="boot-teachings" aria-hidden="true">TEACHINGS</span>
+            </h1>
 
-      <header class="top-bar">
-        <div class="brand">
-          <span class="brand-leaf" aria-hidden="true"></span>
+            <div class="boot-readiness" role="status" aria-live="polite">
+              <div class="boot-progress" aria-hidden="true">
+                <span id="boot-progress-fill"></span>
+              </div>
+              <p id="boot-status">PREPARING FIVE WORLDS · 0 OF 9 ASSET SETS</p>
+              <button class="boot-reload hidden" id="boot-reload-button" type="button">RELOAD APP</button>
+            </div>
+          </div>
+        </section>
+
+        <canvas id="game" width="768" height="512" tabindex="0" aria-label="Explore the reading trail with Little Bear"></canvas>
+        <div class="pixel-glass" aria-hidden="true"></div>
+
+        <header class="hud hidden" id="hud">
           <div>
-            <p class="eyebrow">Forest Adventure</p>
-            <h1>Little Brown Bear</h1>
+            <span class="eyebrow" id="location-label">WORLD 1 · ARENA 1</span>
+            <strong id="objective">Find the six illustrated objects</strong>
           </div>
-        </div>
-
-        <div class="status-cluster">
-          <div class="firefly-score" aria-label="Fireflies found">
-            <span class="score-light" aria-hidden="true"></span>
-            <span id="score">0</span><span class="score-total"> / 3</span>
+          <div class="hud-actions">
+            <button class="hud-button" id="map-button" type="button" aria-label="Open journey map">MAP</button>
+            <button class="hud-button" id="journal-button" type="button" aria-label="Open word journal">WORDS <span id="seen-count">0/300</span></button>
+            <button class="hud-button music-button" id="music-button" data-music-toggle type="button" aria-label="Toggle woodland music" aria-pressed="true">MUSIC: ON</button>
           </div>
-          <button id="installButton" class="install-button" type="button" hidden>Install</button>
-          <span id="offlineBadge" class="offline-badge">Works offline</span>
+        </header>
+
+        <section class="title-screen screen active" id="title-screen" aria-labelledby="game-title">
+          <img src="assets/act-5-meaning-v3.png" alt="Pixel-art parkland trails converge at a hilltop reading pavilion">
+          <div class="title-scrim"></div>
+          <div class="title-copy">
+            <div class="title-logo-plate">
+              <p class="kicker">A CREE-FIRST READING ADVENTURE</p>
+              <h1 id="game-title">Little Bear:<br><span>Words of Home</span></h1>
+              <p class="title-tagline">A gentle reading trail through five living worlds.</p>
+            </div>
+            <div class="app-readiness">
+              <span id="pwa-status">OFFLINE READY · SAVES ON THIS PHONE</span>
+              <button class="install-button hidden" id="install-button" type="button">INSTALL APP</button>
+              <button class="music-toggle" id="title-music-button" data-music-toggle type="button" aria-label="Toggle woodland music" aria-pressed="true">MUSIC: ON</button>
+            </div>
+            <div class="title-actions">
+              <button class="primary-button" id="start-button" type="button">PRESS A · BEGIN</button>
+              <button class="secondary-button hidden" id="continue-button" type="button">CONTINUE JOURNEY</button>
+            </div>
+            <p class="title-prompt" aria-hidden="true"><span class="title-prompt-mark">A</span> PRESS A TO BEGIN</p>
+            <small>5 worlds · 10 trails · 50 arenas · 300 illustrated objects · all open</small>
+          </div>
+          <p class="title-footer" aria-hidden="true">TATAWAW TEACHINGS · OFFLINE READING TRAIL</p>
+        </section>
+
+        <section class="mission-banner modal hidden" id="mission-banner" aria-modal="true" role="dialog" aria-labelledby="mission-banner-title">
+          <p class="kicker" id="mission-banner-kicker">WORLD 1 · HOMEFIRE</p>
+          <h2 id="mission-banner-title">Bedroom Warmth</h2>
+          <p class="mission-name" id="mission-banner-name">Arena 1 of 50</p>
+          <p class="mission-theme" id="mission-banner-theme">Bedroom, pantry wall and north lodge door</p>
+          <div class="mission-word-preview" id="mission-word-preview"></div>
+          <p class="speaker-note">Explore six illustrated objects. Cree appears first; English support is always available.</p>
+          <button class="primary-button" id="begin-mission-button" type="button"><kbd>A</kbd> ENTER ARENA</button>
+        </section>
+
+        <section class="word-card modal hidden" id="word-card" aria-modal="true" role="dialog" aria-labelledby="cree-word">
+          <div class="portrait-panel">
+            <canvas id="word-icon" width="112" height="112" aria-hidden="true"></canvas>
+            <span id="exposure-label">FIRST LOOK</span>
+          </div>
+          <div class="word-copy">
+            <p class="cree-word" id="cree-word">maskwa</p>
+            <p class="english-word" id="english-word">bear</p>
+            <p class="translation-note" id="translation-note">English support is visible on early encounters.</p>
+            <p class="word-meta" id="word-meta">Inanimate noun · community speaker review pending</p>
+          </div>
+          <div class="modal-actions">
+            <button class="secondary-button" id="translation-button" type="button"><kbd>B</kbd> ENGLISH</button>
+            <button class="primary-button" id="word-continue-button" type="button"><kbd>A</kbd> CONTINUE</button>
+          </div>
+        </section>
+
+        <section class="challenge modal hidden" id="challenge" aria-modal="true" role="dialog" aria-labelledby="challenge-title">
+          <div class="challenge-heading">
+            <p class="kicker"><span id="challenge-kind-label">ARENA CHECK</span> <span id="round-label">1/6</span></p>
+            <canvas id="challenge-icon" width="96" height="96" aria-hidden="true"></canvas>
+            <h2 id="challenge-title"><span id="challenge-prompt">Which meaning matches</span> <span id="challenge-word">maskwa</span>?</h2>
+            <p id="challenge-instruction">Choose by meaning. No spelling or typing.</p>
+          </div>
+          <div class="choice-grid" id="choice-grid"></div>
+          <p class="feedback" id="challenge-feedback" aria-live="polite"></p>
+          <button class="primary-button hidden" id="next-round-button" type="button"><kbd>A</kbd> NEXT</button>
+        </section>
+
+        <section class="complete-screen modal hidden" id="complete-screen" aria-modal="true" role="dialog" aria-labelledby="complete-title">
+          <p class="kicker">ARENA CHECK COMPLETE</p>
+          <h2 id="complete-title">Six words now belong to this place.</h2>
+          <p id="complete-copy">This arena is complete. Its words remain available for replay.</p>
+          <div class="completion-stats">
+            <span><strong id="complete-seen">6</strong> words encountered</span>
+            <span><strong id="complete-correct">0</strong> correct choices</span>
+          </div>
+          <button class="primary-button" id="keep-exploring-button" type="button">RETURN TO WORLD MAP</button>
+        </section>
+
+        <section class="journey-map modal full-modal hidden" id="journey-map" aria-modal="true" role="dialog" aria-labelledby="journey-map-title">
+          <header class="journal-header">
+            <div>
+              <p class="kicker">JOURNEY MAP · ALL WORLDS OPEN</p>
+              <h2 id="journey-map-title">World <span id="map-act-number">1</span>: <span id="map-act-name">Homefire</span></h2>
+            </div>
+            <button class="close-button" id="map-close-button" type="button" aria-label="Close journey map">×</button>
+          </header>
+          <div class="act-navigation">
+            <button class="secondary-button" id="previous-act-button" type="button"><span class="direction-icon left" aria-hidden="true"></span> WORLD</button>
+            <p id="act-progress-label">0 of 10 arenas checked</p>
+            <button class="secondary-button" id="next-act-button" type="button">WORLD <span class="direction-icon right" aria-hidden="true"></span></button>
+          </div>
+          <div class="chapter-grid" id="chapter-grid"></div>
+          <section class="mission-select" aria-labelledby="selected-chapter-title">
+            <div>
+              <p class="kicker" id="selected-chapter-label">TRAIL 1</p>
+              <h3 id="selected-chapter-title">Lodge &amp; Home Grounds</h3>
+              <p id="selected-chapter-theme"></p>
+            </div>
+            <div class="mission-grid" id="mission-grid"></div>
+          </section>
+          <footer><span id="campaign-total">0 of 300 words encountered</span><span id="campaign-missions">0 of 50 arena checks complete</span></footer>
+        </section>
+
+        <section class="journal modal full-modal hidden" id="journal" aria-modal="true" role="dialog" aria-labelledby="journal-title">
+          <header class="journal-header">
+            <div>
+              <p class="kicker">WORD JOURNAL</p>
+              <h2 id="journal-title">Arena <span id="journal-chapter">1</span></h2>
+            </div>
+            <button class="close-button" id="journal-close-button" type="button" aria-label="Close journal">×</button>
+          </header>
+          <div class="journal-tools">
+            <button type="button" id="previous-chapter-button"><span class="direction-icon left" aria-hidden="true"></span> ARENA</button>
+            <button type="button" id="journal-translation-button">ENGLISH: ON</button>
+            <button type="button" id="next-chapter-button">ARENA <span class="direction-icon right" aria-hidden="true"></span></button>
+          </div>
+          <div class="journal-list" id="journal-list"></div>
+          <footer><span id="journal-total">0 of 300 encountered</span><span>Translations are independent meanings, not word-for-word grammar.</span></footer>
+        </section>
+
+        <section class="pause-menu modal hidden" id="pause-menu" aria-modal="true" role="dialog" aria-labelledby="pause-title">
+          <p class="kicker">PAUSED</p>
+          <h2 id="pause-title">Trail menu</h2>
+          <button class="primary-button" id="resume-button" type="button">RESUME</button>
+          <button class="secondary-button" id="pause-map-button" type="button">JOURNEY MAP</button>
+          <button class="secondary-button" id="restart-button" type="button">RESTART JOURNEY</button>
+          <p class="small-print">Language forms and final sentence content require community speaker approval before release.</p>
+        </section>
+
+        <section class="restart-confirm modal hidden" id="restart-confirm" aria-modal="true" role="dialog" aria-labelledby="restart-confirm-title">
+          <p class="kicker">RESTART JOURNEY?</p>
+          <h2 id="restart-confirm-title">Clear every saved word and arena?</h2>
+          <p>This cannot be undone. Your 300-word journal and 50 arena checks will return to the beginning.</p>
+          <div class="confirm-actions">
+            <button class="secondary-button" id="cancel-restart-button" type="button">KEEP MY JOURNEY</button>
+            <button class="danger-button" id="confirm-restart-button" type="button">YES, RESTART</button>
+          </div>
+        </section>
+
+        <section class="ending-screen modal hidden" id="ending-screen" aria-modal="true" role="dialog" aria-labelledby="ending-title">
+          <p class="kicker">THE TRAIL OPENS</p>
+          <h2 id="ending-title">All 300 words have a place on the trail.</h2>
+          <p>Little Bear has completed 50 arena checks across five open worlds. Every word remains in the journal and every arena can be replayed.</p>
+          <div class="completion-stats">
+            <span><strong>300</strong> illustrated words</span>
+            <span><strong>50</strong> arenas</span>
+            <span><strong>5</strong> open worlds</span>
+          </div>
+          <button class="primary-button" id="ending-map-button" type="button">REVISIT THE TRAIL</button>
+        </section>
+
+        <div class="toast hidden" id="toast" aria-live="polite"></div>
+      </div>
+
+      <div class="controls" aria-label="Game controls">
+        <div class="dpad" aria-label="Movement controls">
+          <button data-direction="up" aria-label="Move up"><span class="direction-icon up" aria-hidden="true"></span></button>
+          <button data-direction="left" aria-label="Move left"><span class="direction-icon left" aria-hidden="true"></span></button>
+          <button data-direction="down" aria-label="Move down"><span class="direction-icon down" aria-hidden="true"></span></button>
+          <button data-direction="right" aria-label="Move right"><span class="direction-icon right" aria-hidden="true"></span></button>
         </div>
-      </header>
-
-      <section id="world" class="world" aria-label="Watercolor forest clearing">
-        <div class="firefly firefly-one" data-firefly="0" data-x="31" aria-hidden="true"></div>
-        <div class="firefly firefly-two" data-firefly="1" data-x="58" aria-hidden="true"></div>
-        <div class="firefly firefly-three" data-firefly="2" data-x="84" aria-hidden="true"></div>
-
-        <div id="bear" class="bear facing-right" aria-label="Little brown bear">
-          <div class="bear-shadow" aria-hidden="true"></div>
-          <img id="bearSprite" src="./assets/bear-walk-2.png" alt="" draggable="false" />
+        <div class="system-controls">
+          <button id="menu-button" type="button">MENU</button>
+          <p>ARROWS / WASD TO MOVE</p>
         </div>
-
-        <div id="welcomeHint" class="welcome-hint" aria-live="polite">
-          <span>Find all three fireflies</span>
-          <small>Hold a direction to explore</small>
+        <div class="action-controls">
+          <button class="button-b" id="button-b" type="button"><strong>B</strong><span>BACK</span></button>
+          <button class="button-a" id="button-a" type="button"><strong>A</strong><span>LOOK</span></button>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div id="winMessage" class="win-message" role="status" hidden>
-          <span class="win-spark" aria-hidden="true"></span>
-          <strong>You found them all!</strong>
-          <button id="playAgain" type="button">Play again</button>
-        </div>
+  <p class="rotate-hint" id="rotate-hint">Turn your phone sideways for the full trail.</p>
 
-        <p id="positionStatus" class="visually-hidden" aria-live="polite"></p>
-      </section>
-
-      <nav class="controls" aria-label="Bear movement controls">
-        <button id="leftButton" class="move-button" type="button" aria-label="Move bear left">
-          <span class="arrow arrow-left" aria-hidden="true"></span>
-          <span>Left</span>
-        </button>
-        <p class="keyboard-help"><kbd>A</kbd><kbd>D</kbd> or arrow keys</p>
-        <button id="rightButton" class="move-button" type="button" aria-label="Move bear right">
-          <span>Right</span>
-          <span class="arrow arrow-right" aria-hidden="true"></span>
-        </button>
-      </nav>
-    </main>
-
-    <script src="./game.js" defer></script>
-  </body>
+  <script src="js/campaign-300.js?v=13"></script>
+  <script src="js/game-v3.js?v=13"></script>
+  <script src="js/pwa.js?v=13"></script>
+</body>
 </html>
